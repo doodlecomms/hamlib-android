@@ -14,7 +14,16 @@ License, version 2.1 or later ([COPYING.LIB](COPYING.LIB)).
 | Repeaters for Dummies (not yet released) | Rig control over a USB serial cable. | `ANDROID_API=26` (default) |
 | [xara for Android (android-hf-modem)](https://github.com/doodlecomms/android-hf-modem/tree/winlink-field-test) | VARA-compatible HF modem: reads and sets the radio's frequency and keys PTT (CAT, or the adapter's RTS line for a Digirig) over a USB serial cable, served to the modem as a local `rigctld` on 127.0.0.1:4532. Tested on air with a Yaesu FT-857D (Digirig) and a QRP Labs QMX. A copy of this folder is in the app's [`hamlib/`](https://github.com/doodlecomms/android-hf-modem/tree/winlink-field-test/hamlib). | Rattlegram Plus Plus's build (`ANDROID_API=24`) |
 
+| FieldMail (not released yet) | Winlink email app with a built-in modem: reads and sets the radio's frequency and keys PTT (CAT, or the adapter's RTS line for a Digirig) over a USB serial cable. Uses the [v1.1.0 release](https://github.com/doodlecomms/hamlib-android/releases/tag/v1.1.0) build. | `ANDROID_API=24` |
+
 All of these apps use the same base revision and the same patches.
+
+## Releases
+
+Each [release](https://github.com/doodlecomms/hamlib-android/releases) carries the built `libhamlib.so`
+for each ABI, their SHA-256 checksums, and the full patched Hamlib source it was built from, so the
+source stays available even if the upstream revision moves. Rebuilding the release's commit with the
+settings in its notes gives the same files.
 
 The patches and the build script in this folder are released under the
 same license as Hamlib, LGPL-2.1-or-later.
