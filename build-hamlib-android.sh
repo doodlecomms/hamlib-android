@@ -103,6 +103,11 @@ build_abi() {
   rm -rf "${build_dir}" "${prefix}"
   mkdir -p "${build_dir}" "${prefix}"
 
+  # Hamlib's debug messages embed __FILE__. Map the checkout and build
+  # folders to short relative names so no local path (and so no user name)
+  # ends up in the library, and builds in different folders match.
+  local prefix_map="-ffile-prefix-map=${HAMLIB_SRC}/=hamlib/ -ffile-prefix-map=${build_dir}/="
+
   echo "=== Building Hamlib for ${abi} (${target}${ANDROID_API}) ==="
   pushd "${build_dir}" >/dev/null
   CC="${TOOLCHAIN}/bin/${target}${ANDROID_API}-clang" \
@@ -111,7 +116,7 @@ build_abi() {
   RANLIB="${TOOLCHAIN}/bin/llvm-ranlib" \
   STRIP="${TOOLCHAIN}/bin/llvm-strip" \
   NM="${TOOLCHAIN}/bin/llvm-nm" \
-  CFLAGS="-O2 -fPIC" \
+  CFLAGS="-O2 -fPIC ${prefix_map}" \
   LDFLAGS="-Wl,-z,max-page-size=16384" \
   "${HAMLIB_SRC}/configure" \
     --host="${target}" \

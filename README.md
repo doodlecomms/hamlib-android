@@ -66,6 +66,11 @@ jniLibs: `android/app/src/main/jniLibs/<abi>/` (Repeaters for Dummies) or
 put it anywhere else. It stops if the library has any unresolved symbols or
 depends on libusb.
 
+The build leaves no local paths in the library: Hamlib's debug messages name
+their source files, and the script maps the checkout to `hamlib/`. With the
+same NDK, `ANDROID_API` and revision, the library comes out byte for byte the
+same in any folder, so a published build can be checked by rebuilding it.
+
 ## Replacing the library in an app
 
 Each app loads `libhamlib.so` with `System.loadLibrary("hamlib")` and calls
